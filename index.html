@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>初燃 · 界面与可视化</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" class="app" data-state="NORMAL">
+
+  <header class="zone-top">
+    <div class="brand">
+      <span class="brand-mark">初燃</span>
+    </div>
+    <div class="top-right">
+      <!-- 场景切换：按钮由 app.js 按 data/scenarios 自动生成，数字键 1/2 也能切 -->
+      <div class="scene-tabs" id="sceneTabs"></div>
+      <button id="btnPlay" class="btn btn-primary">开始演示</button>
+      <button id="btnReset" class="btn">重置</button>
+      <span class="mode-tag">演示模式</span>
+      <span class="clock" id="clock">00:00</span>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- 左：事件时间线（竖排） -->
+    <aside class="zone-left">
+      <div class="timeline-head">
+        <span class="timeline-title">事件时间线</span>
+        <span class="timeline-sub">最近 5 条</span>
+      </div>
+      <div class="timeline-list" id="timeline"></div>
+      <button id="btnExport" class="btn btn-sm btn-block">导出 CSV（全量）</button>
+    </aside>
+
+    <!-- 中：视觉 -->
+    <section class="zone-center">
+      <div class="camera" id="camera">
+        <div class="camera-grid"></div>
+        <div class="camera-hud hud-tl" id="camLabel">CAM-01</div>
+        <div class="camera-hud hud-tr" id="camTime">00:00</div>
+        <div class="camera-empty">摄像头画面 · 演示时可替换为截图</div>
+        <div class="camera-badge" id="visionBadge">—</div>
+      </div>
+      <div class="vision-info" id="visionInfo"></div>
+    </section>
+
+    <!-- 右：大字指令 -->
+    <section class="zone-right">
+      <div class="instr-head">
+        <div class="instr-kicker">现在做这一件事</div>
+        <div class="instr-status">
+          <span class="badge" id="stateBadge">待机</span>
+          <span class="voice-pill" id="voicePill">未播报</span>
+        </div>
+      </div>
+      <div class="instr-text" id="instructionText">等待指令</div>
+      <div class="instr-foot">
+        <span class="instr-note">不确定时，默认撤离</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 底：四个传感器（横排） -->
+  <footer class="zone-bottom" id="sensors"></footer>
+
+</div>
+
+<script src="src/state.js"></script>
+<script src="src/voice.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
